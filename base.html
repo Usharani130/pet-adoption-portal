@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{% block title %}My Site{% endblock %}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      /* fallback if Tailwind fails */
+      background: linear-gradient(to right, #fbc2eb, #a6c1ee);
+    }
+  </style>
+</head>
+<body class="font-sans antialiased bg-gradient-to-r from-pink-200 via-purple-200 to-indigo-200">
+
+  <!-- Navbar -->
+  <nav class="bg-gradient-to-r from-indigo-600 to-purple-600 p-4 shadow-lg">
+    <div class="max-w-7xl mx-auto flex justify-between items-center">
+      <a href="{% url 'home' %}" class="text-white text-xl font-bold">🐾 My Site</a>
+      <div class="space-x-4">
+        <a href="{% url 'home' %}" class="text-white hover:text-yellow-300">Home</a>
+        
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Content -->
+  <main class="min-h-screen p-6">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-gradient-to-r from-purple-600 to-indigo-600 text-center py-4 text-white">
+    <p>© 2025 My Site. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>

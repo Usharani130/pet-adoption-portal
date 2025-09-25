@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<div class="relative min-h-screen flex items-center justify-center overflow-hidden bg-blue-200">
+  <!-- Card -->
+  <div class="relative max-w-lg w-full mx-auto bg-blue-600/80 backdrop-blur-lg rounded-2xl shadow-2xl overflow-hidden border border-gray-200 z-10">
+
+    <!-- Header Section -->
+    <div class="bg-blue-700 p-6 text-center shadow-lg">
+      <h2 class="text-4xl font-extrabold text-white drop-shadow-lg">💝 Payment for {{ pet.name }}</h2>
+      <p class="mt-2 text-blue-100 text-sm">Your kindness makes tails wag and hearts purr 🐾</p>
+    </div>
+
+    <!-- Body -->
+    <div class="p-8 space-y-8">
+      <p class="text-gray-700 text-center text-base leading-relaxed">
+        Thank you for supporting pet adoption. Every contribution helps us rescue, shelter, and find homes for loving pets 💕
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+        <!-- Pet Details -->
+        <div class="bg-gradient-to-br from-purple-50 to-indigo-50 rounded-xl p-4 shadow-md hover:shadow-lg transition transform hover:scale-105">
+          <h4 class="text-sm font-bold text-indigo-700 flex items-center gap-2">🐾 Pet Details</h4>
+          <dd class="mt-2 text-sm text-gray-800">
+            <p><strong>Name:</strong> {{ pet.name }}</p>
+            <p><strong>Species:</strong> {{ pet.species }}</p>
+            <p><strong>Breed:</strong> {{ pet.breed }}</p>
+          </dd>
+        </div>
+
+        <!-- Fee -->
+<div class="bg-gradient-to-br from-green-50 to-emerald-50 rounded-xl p-4 shadow-md flex flex-col justify-center hover:shadow-lg transition transform hover:scale-105">
+  <h4 class="text-sm font-bold text-green-700 flex items-center gap-2">💰 Adoption Fee</h4>
+<dd class="mt-2 text-3xl font-extrabold text-green-600 drop-shadow-sm">₹{{ pet.price }}</dd>
+</div>
+
+
+        <!-- Adopter Info -->
+        <div class="sm:col-span-2 bg-gradient-to-br from-pink-50 to-red-50 rounded-xl p-4 shadow-md hover:shadow-lg transition transform hover:scale-105">
+          <h4 class="text-sm font-bold text-pink-700 flex items-center gap-2">👤 Adopter Information</h4>
+          <dd class="mt-2 text-sm text-gray-800">
+            <p><strong>Name:</strong> {{ adopter_name }}</p>
+            <p><strong>Email:</strong> {{ adopter_email }}</p>
+          </dd>
+        </div>
+      </div>
+
+      <!-- Payment Form -->
+      <form method="post" action="{% url 'payment_success' pet.id %}">
+        {% csrf_token %}
+        <input type="hidden" name="name" value="{{ adopter_name }}">
+        <input type="hidden" name="email" value="{{ adopter_email }}">
+        <input type="hidden" name="mock_txn_id" value="MOCKTXN{{ pet.id }}{{ adopter_name|slice:':3' }}">
+
+        <!-- Buttons -->
+        <div class="mt-8 flex flex-col sm:flex-row justify-center gap-4">
+          <button type="submit"
+            class="w-full px-6 py-3 rounded-lg text-white font-semibold shadow-lg transition duration-300 ease-in-out transform hover:scale-105
+                   bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700
+                   focus:outline-none focus:ring-2 focus:ring-green-400 focus:ring-opacity-70">
+            💳 Pay Securely
+          </button>
+          <a href="{% url 'pet_detail' pet.id %}"
+            class="w-full text-center px-6 py-3 rounded-lg font-semibold shadow-lg transition duration-300 ease-in-out transform hover:scale-105
+                   bg-gradient-to-r from-red-100 to-pink-200 text-red-700 border border-red-300 hover:bg-red-200
+                   focus:outline-none focus:ring-2 focus:ring-red-300 focus:ring-opacity-70">
+            ❌ Cancel
+          </a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Floating Blobs Animation -->
+<style>
+  body {
+    background: none !important; /* remove white background */
+  }
+  @keyframes blob {
+    0% { transform: translate(0px, 0px) scale(1); }
+    33% { transform: translate(30px, -50px) scale(1.1); }
+    66% { transform: translate(-20px, 20px) scale(0.9); }
+    100% { transform: translate(0px, 0px) scale(1); }
+  }
+  .animate-blob {
+    animation: blob 10s infinite;
+  }
+  .animation-delay-2000 {
+    animation-delay: 2s;
+  }
+  .animation-delay-4000 {
+    animation-delay: 4s;
+  }
+</style>
+{% endblock %}

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Adopt {{ pet.name }}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background-image: url('https://static.vecteezy.com/system/resources/previews/030/206/739/large_2x/ai-generated-backdrop-with-pictures-of-cute-pets-puppies-and-kittens-sitting-together-on-a-white-background-free-photo.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+
+        .glass-box {
+            background-color: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(10px);
+            border-radius: 1rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center px-4 py-20">
+
+    <div class="glass-box p-8 w-full max-w-md text-center">
+        <h1 class="text-3xl font-bold text-gray-800 mb-4">Adopt {{ pet.name }}</h1>
+
+        <div class="text-gray-700 mb-6">
+            <p><strong>Species:</strong> {{ pet.species }}</p>
+            <p><strong>Breed:</strong> {{ pet.breed }}</p>
+            <p><strong>Age:</strong> {{ pet.age }}</p>
+        </div>
+
+        <form method="POST" class="space-y-4">
+            {% csrf_token %}
+            <input type="text" name="name" placeholder="Your Name" required
+                   class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400">
+
+            <input type="email" name="email" placeholder="Your Email" required
+                   class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400">
+
+            <div class="flex justify-between mt-6">
+                <button type="submit"
+                        class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded shadow">
+                    ✅ Submit
+                </button>
+
+                <a href="{% url 'pets' %}"
+                   class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded shadow">
+                    ❌ Cancel
+                </a>
+            </div>
+        </form>
+    </div>
+
+</body>
+</html>

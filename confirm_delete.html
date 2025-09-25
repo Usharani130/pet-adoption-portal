@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Confirm Delete</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 text-gray-800 font-sans min-h-screen flex items-center justify-center">
+
+    <div class="bg-white p-10 rounded-xl shadow-md max-w-md text-center">
+        <h1 class="text-2xl font-bold text-red-600 mb-6">Delete Pet: {{ pet.name }}</h1>
+        
+        <p class="mb-6 text-lg">Are you sure you want to delete <strong>{{ pet.name }}</strong> from the list?</p>
+        
+        <form method="post">
+            {% csrf_token %}
+            <div class="flex justify-center gap-4">
+                <button type="submit"
+                        class="bg-red-600 text-white px-6 py-2 rounded-lg hover:bg-red-700 transition">
+                    Yes, Delete
+                </button>
+                <a href="{% url 'pets' %}"
+                   class="bg-gray-300 text-black px-6 py-2 rounded-lg hover:bg-gray-400 transition">
+                    Cancel
+                </a>
+            </div>
+        </form>
+    </div>
+
+</body>
+</html>

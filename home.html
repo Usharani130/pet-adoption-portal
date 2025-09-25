@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pet Adoption Portal</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #fefefe;
+            margin: 0;
+            padding: 0;
+        }
+
+        .hero {
+            background-color: #e2e8f0;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            color: #2d3748;
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: #4a5568;
+        }
+
+        .btn-group {
+            margin-top: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            margin: 0 10px;
+            padding: 12px 24px;
+            font-size: 16px;
+            color: white;
+            background-color: #4299e1;
+            border: none;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: #2b6cb0;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #edf2f7;
+            color: #718096;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body style="background-image: url('https://static.vecteezy.com/system/resources/previews/030/206/739/large_2x/ai-generated-backdrop-with-pictures-of-cute-pets-puppies-and-kittens-sitting-together-on-a-white-background-free-photo.jpg');
+             background-size: cover;
+             background-position: center;
+             background-attachment: fixed;
+             min-height: 100vh;
+             margin: 0;
+             font-family: 'Segoe UI', sans-serif;">
+
+
+    <div class="hero">
+        <h1>Welcome to the Pet Adoption Portal 🐾</h1>
+        <p>Find your perfect companion today!</p>
+
+        <div class="btn-group">
+            <a href="{% url 'pets' %}" class="btn">View Pets</a>
+            <a href="{% url 'adoption_history' %}" class="btn">Adoption History</a>
+            <a href="/admin" class="btn">Admin Panel</a>
+        </div>
+    </div>
+
+   
+
+</body>
+</html>
+
